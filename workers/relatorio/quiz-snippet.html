@@ -1,0 +1,470 @@
+<div id="fia-overlay" role="dialog" aria-modal="true" aria-labelledby="fia-titulo-txt">
+  <div id="fia-painel">
+    <div id="fia-cabecalho">
+      <div class="fia-titulo">
+        <span class="fia-dot"></span>
+        <div>
+          <h2 id="fia-titulo-txt">Diagnóstico Fator IA</h2>
+          <span>4 toques, menos de 1 minuto</span>
+        </div>
+      </div>
+      <button id="fia-fechar" aria-label="Fechar" type="button">×</button>
+    </div>
+    <div id="fiq-progresso" aria-hidden="true"><span id="fiq-barra"></span></div>
+    <div id="fiq-corpo" aria-live="polite"></div>
+  </div>
+</div>
+
+<style>
+  #fiq-progresso{ height: 4px; background: rgba(255,255,255,.06); }
+  #fiq-barra{ display: block; height: 100%; width: 0; background: var(--fia-gold); transition: width .3s ease; }
+  #fiq-corpo{ padding: 22px 20px 24px; overflow-y: auto; color: var(--fia-text); }
+  .fiq-passo{ margin: 0; font: 600 11px 'Sora',sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--fia-gold); }
+  .fiq-pergunta{ margin: 8px 0 18px; font: 800 20px/1.3 'Sora','Manrope',sans-serif; color: var(--fia-text); }
+  .fiq-pergunta:focus{ outline: none; }
+  .fiq-opcoes{ display: flex; flex-direction: column; gap: 10px; }
+  .fiq-opcao{ text-align: left; width: 100%; min-height: 52px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--fia-border); background: var(--fia-card); color: var(--fia-text); font: 600 15px var(--fia-font); cursor: pointer; transition: border-color .15s, background .15s; }
+  .fiq-opcao:hover, .fiq-opcao:focus-visible{ border-color: var(--fia-gold); background: var(--fia-card-2); outline: none; }
+  .fiq-opcao.sel{ border-color: var(--fia-gold); background: rgba(212,175,55,.12); }
+  .fiq-campo{ width: 100%; box-sizing: border-box; border: 1px solid var(--fia-border); background: var(--fia-bg-2); color: var(--fia-text); border-radius: 12px; padding: 14px; font: 15px var(--fia-font); }
+  .fiq-campo:focus{ outline: none; border-color: var(--fia-purple); }
+  textarea.fiq-campo{ resize: none; min-height: 84px; }
+  .fiq-label{ display: block; margin: 14px 0 6px; font-size: 13px; color: var(--fia-text-muted); }
+  .fiq-label:first-of-type{ margin-top: 0; }
+  .fiq-consent{ display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 12.5px; line-height: 1.5; color: var(--fia-text-muted); }
+  .fiq-consent input{ margin-top: 3px; width: 18px; height: 18px; accent-color: #D4AF37; flex: none; }
+  .fiq-consent a{ color: var(--fia-text-muted); }
+  .fiq-acoes{ display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; }
+  .fiq-voltar{ background: transparent; border: 0; color: var(--fia-text-muted); font: 600 14px var(--fia-font); cursor: pointer; padding: 10px 4px; min-height: 44px; }
+  .fiq-voltar:hover{ color: var(--fia-text); }
+  .fiq-avancar{ background: var(--fia-gold); color: #0D0D1A; border: 0; border-radius: 999px; padding: 13px 22px; font: 700 15px 'Sora',sans-serif; cursor: pointer; min-height: 48px; }
+  .fiq-avancar:disabled{ opacity: .45; cursor: not-allowed; }
+  .fiq-erro{ margin: 10px 0 0; font-size: 13px; color: #F2A58E; }
+  .fiq-carregando{ text-align: center; padding: 30px 6px; }
+  .fiq-carregando p{ margin: 14px 0 0; color: var(--fia-text-muted); font-size: 14px; }
+  .fiq-carregando b{ display: block; font: 800 18px 'Sora',sans-serif; color: var(--fia-text); }
+  .fiq-spinner{ width: 40px; height: 40px; margin: 0 auto; border-radius: 50%; border: 3px solid rgba(212,175,55,.2); border-top-color: var(--fia-gold); animation: fiq-girar 0.9s linear infinite; }
+  @keyframes fiq-girar{ to{ transform: rotate(360deg); } }
+  .fiq-fim{ text-align: center; padding: 14px 4px; }
+  .fiq-fim p{ color: var(--fia-text-muted); font-size: 14px; line-height: 1.55; }
+  .fiq-fim .fiq-avancar{ display: inline-flex; align-items: center; text-decoration: none; margin-top: 8px; }
+  @media (prefers-reduced-motion: reduce){ .fiq-spinner{ animation: none; } #fiq-barra{ transition: none; } }
+
+  /* ===== Relatório (fdr) ===== */
+  #fdr{ position: fixed; inset: 0; z-index: 100000; background: #0D0D1A; overflow-y: auto; font-family: 'Manrope','Inter',sans-serif; color: #1A1330; }
+  #fdr[hidden]{ display: none; }
+  #fdr-barra{ position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; gap: 10px; padding: 12px 16px; background: rgba(13,13,26,.92); backdrop-filter: blur(6px); }
+  #fdr-pdf{ background: #D4AF37; color: #0D0D1A; border: 0; border-radius: 999px; padding: 11px 20px; font: 700 14px 'Sora',sans-serif; cursor: pointer; min-height: 44px; }
+  #fdr-fechar{ background: transparent; color: #F6F3FF; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; width: 44px; height: 44px; font-size: 22px; cursor: pointer; }
+  #fdr-doc{ max-width: 794px; margin: 0 auto 48px; background: #fff; border-radius: 18px; overflow: hidden; }
+  .fdr-capa{ background: #0D0D1A; padding: 40px 48px 44px; border-bottom: 5px solid #D4AF37; color: #fff; }
+  .fdr-topo{ display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .fdr-topo img{ height: 34px; width: auto; }
+  .fdr-kicker{ font: 600 11px 'Sora',sans-serif; letter-spacing: 2.5px; text-transform: uppercase; color: #D4AF37; margin: 0; }
+  .fdr-quem{ margin: 40px 0 0; font: 600 12px 'Sora',sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #B9A6F5; }
+  #fdr-manchete{ margin: 12px 0 0; font: 800 34px/1.18 'Sora',sans-serif; color: #fff; text-wrap: balance; }
+  .fdr-leitura{ margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: #CFC6E8; }
+  .fdr-corpo{ padding: 8px 48px 40px; }
+  .fdr-sec{ margin: 36px 0 0; font: 700 12px 'Sora',sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #6A3FD9; }
+  .fdr-h2{ margin: 6px 0 0; font: 800 22px/1.3 'Sora',sans-serif; }
+  .fdr-jornada{ margin-top: 16px; display: flex; gap: 6px; align-items: stretch; }
+  .fdr-etapa{ flex: 1; min-width: 0; border-radius: 12px; padding: 12px; background: #1A1330; color: #fff; }
+  .fdr-etapa.risco{ background: #FDF0EB; color: #1A1330; border: 1.5px solid #E2A48E; }
+  .fdr-etapa b{ display: block; font-size: 13px; }
+  .fdr-etapa small{ display: block; margin-top: 4px; font-size: 11px; opacity: .8; }
+  .fdr-etapa i{ font: 700 11px 'Sora',sans-serif; font-style: normal; color: #D4AF37; }
+  .fdr-etapa.risco i{ color: #B8735A; }
+  .fdr-seta{ align-self: center; color: #6A3FD9; font-weight: 800; }
+  .fdr-notas{ margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+  .fdr-nota{ border: 1.5px solid #DDD3F5; border-radius: 14px; padding: 12px; }
+  .fdr-nota p{ margin: 0; font-size: 12px; color: #4A4360; }
+  .fdr-nota strong{ display: block; margin: 2px 0; font: 800 22px 'Sora',sans-serif; }
+  .fdr-nota small{ font-size: 11px; color: #6B6385; }
+  .fdr-ressalva{ margin: 8px 0 0; font-size: 11px; color: #6B6385; }
+  .fdr-mov{ margin-top: 10px; display: flex; gap: 16px; align-items: flex-start; background: #F6F3FF; border-radius: 16px; padding: 18px 20px; }
+  .fdr-mov span{ flex: none; width: 36px; height: 36px; border-radius: 50%; background: #6A3FD9; color: #fff; font: 800 15px 'Sora',sans-serif; display: flex; align-items: center; justify-content: center; }
+  .fdr-mov b{ display: block; font: 700 15px 'Sora',sans-serif; }
+  .fdr-mov p{ margin: 4px 0 0; font-size: 13px; color: #4A4360; line-height: 1.5; }
+  .fdr-pautas{ margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  .fdr-pauta{ background: #F6F3FF; border-radius: 16px; padding: 16px; }
+  .fdr-pauta small{ font: 700 11px 'Sora',sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: #6A3FD9; }
+  .fdr-pauta q{ display: block; margin: 8px 0; font: 600 15px/1.4 'Sora',sans-serif; quotes: "\201C" "\201D"; }
+  .fdr-pauta p{ margin: 0; font-size: 12px; color: #6B6385; }
+  .fdr-aposta{ margin-top: 32px; background: #F6F3FF; border-radius: 18px; padding: 22px 24px; }
+  .fdr-aposta .fdr-sec{ margin: 0; }
+  .fdr-aposta p.fdr-txt{ margin: 8px 0 0; font: 700 17px/1.4 'Sora',sans-serif; }
+  .fdr-cta{ margin-top: 12px; background: #0D0D1A; color: #fff; border-radius: 18px; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; border-bottom: 4px solid #D4AF37; }
+  .fdr-cta p{ margin: 0; font: 800 18px/1.3 'Sora',sans-serif; flex: 1 1 280px; }
+  .fdr-cta a{ background: #D4AF37; color: #0D0D1A; font: 700 14px 'Sora',sans-serif; padding: 13px 20px; border-radius: 999px; text-decoration: none; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; }
+  .fdr-rodape{ margin: 18px 0 0; font-size: 11px; color: #6B6385; text-align: center; }
+  @media (max-width: 640px){
+    .fdr-capa{ padding: 28px 22px 32px; } .fdr-corpo{ padding: 4px 22px 28px; }
+    #fdr-manchete{ font-size: 26px; }
+    .fdr-jornada{ flex-direction: column; } .fdr-seta{ display: none; }
+    .fdr-notas{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .fdr-pautas{ grid-template-columns: 1fr; }
+    #fdr-doc{ border-radius: 0; }
+  }
+  @media print{
+    @page{ size: A4; margin: 0; }
+    body.fdr-imprimindo > *:not(#fdr){ display: none !important; }
+    body.fdr-imprimindo #fdr{ position: static; overflow: visible; background: #fff; }
+    body.fdr-imprimindo #fdr-barra{ display: none; }
+    body.fdr-imprimindo #fdr-doc{ margin: 0; border-radius: 0; max-width: none; }
+    #fdr *{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .fdr-mov, .fdr-pauta, .fdr-nota, .fdr-etapa, .fdr-aposta, .fdr-cta{ break-inside: avoid; }
+  }
+</style>
+
+<div id="fdr" role="dialog" aria-modal="true" aria-labelledby="fdr-manchete" hidden>
+  <div id="fdr-barra">
+    <button type="button" id="fdr-pdf">Baixar PDF</button>
+    <button type="button" id="fdr-fechar" aria-label="Fechar relatório">×</button>
+  </div>
+  <article id="fdr-doc"></article>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CONFIG = {
+    RELATORIO_URL: "https://fator-ia-relatorio.fatoria-br.workers.dev/relatorio",
+    WHATSAPP_NUMERO: "5571983618484"
+  };
+
+  var PERGUNTAS = [
+    { id: 'segmento', titulo: 'Qual é o seu negócio?',
+      opcoes: ['Clínica ou saúde', 'Escritório ou serviços', 'Loja ou varejo', 'Autônomo', 'Outro'] },
+    { id: 'gargalo', titulo: 'O que mais toma o seu tempo hoje?',
+      opcoes: ['Responder clientes', 'Agendar e confirmar', 'Vender e fazer follow-up', 'Tarefas e planilhas', 'Cobrança'] },
+    { id: 'peso', titulo: 'Quanto isso pesa?',
+      opcoes: ['Atrapalha um pouco', 'Perco clientes', 'Estou no limite'] },
+    { id: 'frase', titulo: 'Em uma frase, o que você resolveria primeiro?', aberta: true }
+  ];
+  var TOTAL = PERGUNTAS.length + 1;
+
+  var overlay, corpo, barra, elementoQueAbriu = null, iniciado = false;
+  var passo = 0, respostas = {}, contato = { nome: '', whatsapp: '', consent: false };
+  var origemLead = '', ultimo = null, enviando = false;
+
+  function q(id){ return document.getElementById(id); }
+  function el(tag, cls, texto){ var n = document.createElement(tag); if (cls) n.className = cls; if (texto != null) n.textContent = texto; return n; }
+  function rastrear(ev, p){ if (typeof window.gtag === 'function') window.gtag('event', ev, p || {}); }
+
+  function progresso(n){ barra.style.width = Math.round((n / TOTAL) * 100) + '%'; }
+
+  function cabecalho(n, titulo){
+    corpo.textContent = '';
+    corpo.appendChild(el('p', 'fiq-passo', 'Passo ' + n + ' de ' + TOTAL));
+    var h = el('h3', 'fiq-pergunta', titulo); h.tabIndex = -1;
+    corpo.appendChild(h);
+    progresso(n - 1);
+    return h;
+  }
+
+  function acoes(podeVoltar, rotulo, aoAvancar){
+    var a = el('div', 'fiq-acoes');
+    var v = el('button', 'fiq-voltar', '← Voltar'); v.type = 'button';
+    if (!podeVoltar) v.style.visibility = 'hidden';
+    v.addEventListener('click', function(){ passo--; render(); });
+    a.appendChild(v);
+    var b = null;
+    if (rotulo){
+      b = el('button', 'fiq-avancar', rotulo); b.type = 'button';
+      b.addEventListener('click', aoAvancar);
+      a.appendChild(b);
+    }
+    corpo.appendChild(a);
+    return b;
+  }
+
+  function render(){
+    if (passo < PERGUNTAS.length){
+      var p = PERGUNTAS[passo];
+      var h = cabecalho(passo + 1, p.titulo);
+      if (p.aberta){
+        var t = el('textarea', 'fiq-campo'); t.maxLength = 280; t.rows = 3;
+        t.placeholder = 'Ex.: parar de perder cliente que chama no WhatsApp e eu demoro a responder';
+        t.setAttribute('aria-label', p.titulo);
+        t.value = respostas.frase || '';
+        corpo.appendChild(t);
+        corpo.appendChild(el('p', 'fiq-label', 'Opcional, mas é daqui que sai o diagnóstico com as suas palavras.'));
+        acoes(true, 'Continuar', function(){ respostas.frase = t.value.trim(); rastrear('diagnostico_resposta', { passo: 4 }); passo++; render(); });
+        setTimeout(function(){ t.focus(); }, 50);
+      } else {
+        var box = el('div', 'fiq-opcoes');
+        p.opcoes.forEach(function(op){
+          var b = el('button', 'fiq-opcao' + (respostas[p.id] === op ? ' sel' : ''), op); b.type = 'button';
+          b.addEventListener('click', function(){
+            respostas[p.id] = op;
+            rastrear('diagnostico_resposta', { passo: passo + 1 });
+            passo++; render();
+          });
+          box.appendChild(b);
+        });
+        corpo.appendChild(box);
+        acoes(passo > 0, null);
+        h.focus();
+      }
+    } else {
+      telaContato();
+    }
+  }
+
+  function telaContato(){
+    cabecalho(TOTAL, 'Para quem é o diagnóstico?');
+    var l1 = el('label', 'fiq-label', 'Seu nome'); l1.htmlFor = 'fiq-nome';
+    var nome = el('input', 'fiq-campo'); nome.id = 'fiq-nome'; nome.autocomplete = 'given-name'; nome.maxLength = 80; nome.value = contato.nome;
+    var l2 = el('label', 'fiq-label', 'WhatsApp com DDD'); l2.htmlFor = 'fiq-whats';
+    var whats = el('input', 'fiq-campo'); whats.id = 'fiq-whats'; whats.type = 'tel'; whats.inputMode = 'tel'; whats.autocomplete = 'tel'; whats.maxLength = 20; whats.placeholder = '(71) 99999-9999'; whats.value = contato.whatsapp;
+    var c = el('label', 'fiq-consent');
+    var chk = el('input'); chk.type = 'checkbox'; chk.checked = contato.consent;
+    c.appendChild(chk);
+    var s = el('span'); s.appendChild(document.createTextNode('Autorizo a Fator IA a usar estes dados para gerar meu diagnóstico e falar comigo pelo WhatsApp. '));
+    var a = el('a', null, 'Política de privacidade'); a.href = '/privacidade.html'; a.target = '_blank'; a.rel = 'noopener';
+    s.appendChild(a); c.appendChild(s);
+    [l1, nome, l2, whats, c].forEach(function(n){ corpo.appendChild(n); });
+    var erro = el('p', 'fiq-erro'); erro.hidden = true; corpo.appendChild(erro);
+    var btn = acoes(true, 'Ver meu diagnóstico', enviar);
+
+    function valido(){ return nome.value.trim().length >= 2 && whats.value.replace(/\D/g, '').length >= 10 && chk.checked; }
+    function atualizar(){ contato.nome = nome.value; contato.whatsapp = whats.value; contato.consent = chk.checked; btn.disabled = !valido(); }
+    [nome, whats].forEach(function(i){ i.addEventListener('input', atualizar); });
+    chk.addEventListener('change', atualizar);
+    atualizar();
+    setTimeout(function(){ nome.focus(); }, 50);
+
+    function enviar(){
+      if (!valido() || enviando) return;
+      gerar();
+    }
+  }
+
+  function telaCarregando(){
+    corpo.textContent = '';
+    progresso(TOTAL);
+    var w = el('div', 'fiq-carregando');
+    w.appendChild(el('div', 'fiq-spinner'));
+    w.appendChild(el('p', null, ''));
+    w.lastChild.appendChild(el('b', null, 'Montando seu diagnóstico…'));
+    w.lastChild.appendChild(document.createTextNode('Leva uns 20 segundos.'));
+    corpo.appendChild(w);
+  }
+
+  function telaFalha(){
+    corpo.textContent = '';
+    var w = el('div', 'fiq-fim');
+    w.appendChild(el('h3', 'fiq-pergunta', 'Recebemos suas respostas.'));
+    w.appendChild(el('p', null, 'Não consegui montar o relatório agora, mas a nossa equipe já foi avisada e vai te chamar no WhatsApp.'));
+    var a = el('a', 'fiq-avancar', 'Prefere adiantar? Fale agora');
+    a.href = linkWhats(); a.target = '_blank'; a.rel = 'noopener';
+    w.appendChild(a);
+    corpo.appendChild(w);
+  }
+
+  function telaPronto(){
+    corpo.textContent = '';
+    var w = el('div', 'fiq-fim');
+    w.appendChild(el('h3', 'fiq-pergunta', 'Seu diagnóstico está pronto.'));
+    var b = el('button', 'fiq-avancar', 'Ver meu diagnóstico'); b.type = 'button';
+    b.addEventListener('click', abrirRelatorio);
+    w.appendChild(b);
+    corpo.appendChild(w);
+  }
+
+  function linkWhats(){
+    var msg = 'Oi! Fiz o Diagnóstico Fator no site' + (contato.nome ? ' (' + contato.nome.trim() + ')' : '') + ' e quero agendar a conversa de 30 minutos.';
+    return 'https://wa.me/' + CONFIG.WHATSAPP_NUMERO + '?text=' + encodeURIComponent(msg);
+  }
+
+  function gerar(){
+    enviando = true;
+    telaCarregando();
+    rastrear('diagnostico_completo', { segmento: respostas.segmento || '' });
+    fetch(CONFIG.RELATORIO_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        respostas: respostas,
+        nome: contato.nome.trim(),
+        whatsapp: contato.whatsapp.trim(),
+        consentimento: contato.consent,
+        origem: origemLead
+      })
+    })
+    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+    .then(function(res){
+      enviando = false;
+      if (!res.ok || !res.j.relatorio) throw new Error(res.j && res.j.error);
+      ultimo = res.j.relatorio;
+      desenhar(ultimo);
+      telaPronto();
+      rastrear('relatorio_gerado', { segmento: respostas.segmento || '' });
+      abrirRelatorio();
+    })
+    .catch(function(){
+      enviando = false;
+      rastrear('relatorio_erro');
+      telaFalha();
+    });
+  }
+
+  /* ===== Relatório ===== */
+  function corNota(n){ return n <= 2 ? '#B8735A' : (n === 3 ? '#B98B2E' : '#1F7A45'); }
+
+  function desenhar(r){
+    var doc = q('fdr-doc');
+    doc.textContent = '';
+
+    var capa = el('section', 'fdr-capa');
+    var topo = el('div', 'fdr-topo');
+    var logo = el('img'); logo.src = '/logo-fator-ia.png'; logo.alt = 'Fator IA';
+    topo.appendChild(logo);
+    topo.appendChild(el('p', 'fdr-kicker', 'Diagnóstico Fator · ' + (r.data || '')));
+    capa.appendChild(topo);
+    var quem = [contato.nome.trim(), respostas.segmento].filter(Boolean).join(' · ');
+    if (quem) capa.appendChild(el('p', 'fdr-quem', quem));
+    var h1 = el('h1', null, r.manchete); h1.id = 'fdr-manchete';
+    capa.appendChild(h1);
+    if (r.leitura) capa.appendChild(el('p', 'fdr-leitura', r.leitura));
+    doc.appendChild(capa);
+
+    var c = el('div', 'fdr-corpo');
+
+    c.appendChild(el('p', 'fdr-sec', '01 · A jornada'));
+    c.appendChild(el('h2', 'fdr-h2', 'Onde a operação perde tempo e clientes.'));
+    var jor = el('div', 'fdr-jornada');
+    r.jornada.forEach(function(e, i){
+      if (i) jor.appendChild(el('span', 'fdr-seta', '›'));
+      var k = el('div', 'fdr-etapa' + (e.risco ? ' risco' : ''));
+      k.appendChild(el('i', null, String(i + 1)));
+      k.appendChild(el('b', null, e.etapa));
+      if (e.detalhe) k.appendChild(el('small', null, e.detalhe));
+      jor.appendChild(k);
+    });
+    c.appendChild(jor);
+
+    c.appendChild(el('p', 'fdr-sec', '02 · Maturidade'));
+    c.appendChild(el('h2', 'fdr-h2', 'Como cada área está hoje.'));
+    var notas = el('div', 'fdr-notas');
+    r.maturidade.forEach(function(m){
+      var k = el('div', 'fdr-nota');
+      k.appendChild(el('p', null, m.area));
+      var s = el('strong', null, m.nota + '/5'); s.style.color = corNota(m.nota);
+      k.appendChild(s);
+      k.appendChild(el('small', null, m.motivo));
+      notas.appendChild(k);
+    });
+    c.appendChild(notas);
+    c.appendChild(el('p', 'fdr-ressalva', 'Avaliação preliminar feita a partir das suas respostas. O diagnóstico completo usa os números reais do negócio.'));
+
+    c.appendChild(el('p', 'fdr-sec', '03 · Onde a IA entra'));
+    c.appendChild(el('h2', 'fdr-h2', 'Os movimentos que mais destravam o seu caso.'));
+    r.movimentos.forEach(function(m, i){
+      var k = el('div', 'fdr-mov');
+      k.appendChild(el('span', null, String(i + 1)));
+      var t = el('div');
+      t.appendChild(el('b', null, m.nome));
+      t.appendChild(el('p', null, m.porque));
+      k.appendChild(t);
+      c.appendChild(k);
+    });
+
+    if (r.pautas && r.pautas.length){
+      c.appendChild(el('p', 'fdr-sec', '04 · Para postar esta semana'));
+      c.appendChild(el('h2', 'fdr-h2', 'Pautas que falam do seu problema, não de qualquer um.'));
+      var pts = el('div', 'fdr-pautas');
+      r.pautas.forEach(function(p){
+        var k = el('div', 'fdr-pauta');
+        k.appendChild(el('small', null, p.formato));
+        k.appendChild(el('q', null, p.gancho));
+        k.appendChild(el('p', null, p.porque));
+        pts.appendChild(k);
+      });
+      c.appendChild(pts);
+    }
+
+    if (r.aposta){
+      var ap = el('div', 'fdr-aposta');
+      ap.appendChild(el('p', 'fdr-sec', 'Comece por aqui'));
+      ap.appendChild(el('p', 'fdr-txt', r.aposta));
+      c.appendChild(ap);
+    }
+
+    var cta = el('div', 'fdr-cta');
+    cta.appendChild(el('p', null, r.frase_final || 'Próximo passo: 30 minutos para transformar este diagnóstico em plano.'));
+    var a = el('a', null, 'Agendar conversa');
+    a.href = linkWhats(); a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', function(){ rastrear('relatorio_cta'); });
+    cta.appendChild(a);
+    c.appendChild(cta);
+
+    c.appendChild(el('p', 'fdr-rodape', 'Preparado por Fator IA a partir das suas respostas em ' + (r.data || '') + '. Nenhum número foi estimado sem você informar.'));
+    doc.appendChild(c);
+  }
+
+  function abrirRelatorio(){
+    var o = q('fdr');
+    overlay.classList.remove('fia-aberto');
+    o.hidden = false;
+    document.body.style.overflow = 'hidden';
+    o.scrollTop = 0;
+    q('fdr-pdf').focus();
+    rastrear('relatorio_aberto');
+  }
+  function fecharRelatorio(){
+    q('fdr').hidden = true;
+    document.body.style.overflow = '';
+  }
+  function imprimir(){
+    rastrear('relatorio_pdf');
+    var antes = document.title;
+    document.title = 'Diagnostico-Fator-' + (contato.nome.trim() || 'resultado').replace(/[^\w-]+/g, '-');
+    document.body.classList.add('fdr-imprimindo');
+    window.print();
+    setTimeout(function(){ document.body.classList.remove('fdr-imprimindo'); document.title = antes; }, 500);
+  }
+
+  /* ===== Abrir e fechar ===== */
+  function fiaInit(){
+    if (iniciado) return;
+    iniciado = true;
+    overlay = q('fia-overlay'); corpo = q('fiq-corpo'); barra = q('fiq-barra');
+    q('fia-fechar').addEventListener('click', fiaFechar);
+    overlay.addEventListener('click', function(e){ if (e.target === overlay) fiaFechar(); });
+    q('fdr-fechar').addEventListener('click', fecharRelatorio);
+    q('fdr-pdf').addEventListener('click', imprimir);
+    document.addEventListener('keydown', function(e){
+      if (e.key !== 'Escape') return;
+      if (!q('fdr').hidden) fecharRelatorio();
+      else if (overlay.classList.contains('fia-aberto')) fiaFechar();
+    });
+  }
+
+  function fiaFechar(){
+    overlay.classList.remove('fia-aberto');
+    document.body.style.overflow = '';
+    if (elementoQueAbriu && typeof elementoQueAbriu.focus === 'function') elementoQueAbriu.focus();
+  }
+
+  function fiaAbrir(){
+    fiaInit();
+    elementoQueAbriu = document.activeElement;
+    if (ultimo){ desenhar(ultimo); abrirRelatorio(); return; }
+    overlay.classList.add('fia-aberto');
+    document.body.style.overflow = 'hidden';
+    rastrear('diagnostico_aberto');
+    if (!enviando) render();
+  }
+
+  window.openModal = fiaAbrir;
+  (function(){
+    var origemParam = new URLSearchParams(window.location.search).get('diagnostico');
+    if (origemParam){
+      origemLead = origemParam.replace(/[^\w\- ]/g, '').slice(0, 40);
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fiaAbrir); else fiaAbrir();
+    }
+  })();
+})();
+</script>

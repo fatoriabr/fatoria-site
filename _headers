@@ -6,7 +6,7 @@ Referrer-Policy: strict-origin-when-cross-origin
 Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()
 Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
 Cross-Origin-Opener-Policy: same-origin
-Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://fator-ia-diagnostico.fatoria-br.workers.dev https://formspree.io https://www.google-analytics.com https://www.googletagmanager.com https://challenges.cloudflare.com https://fonts.googleapis.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; form-action 'self' https://formspree.io; base-uri 'self';
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://fator-ia-diagnostico.fatoria-br.workers.dev https://fator-ia-relatorio.fatoria-br.workers.dev https://formspree.io https://www.google-analytics.com https://www.googletagmanager.com https://challenges.cloudflare.com https://fonts.googleapis.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; form-action 'self' https://formspree.io; base-uri 'self';
 
 /*.png
 Cache-Control: public, max-age=2592000, immutable
