@@ -14,7 +14,8 @@
  * Opcionais:
  *   TO_EMAIL         -> quem recebe o aviso (padrão: fatoria.br@gmail.com)
  *   FROM_EMAIL       -> remetente (padrão: sandbox do Resend)
- *   ALLOWED_ORIGIN   -> ex: "https://www.fatoriabr.com.br" (recomendado)
+ *   ALLOWED_ORIGIN   -> lista separada por vírgula, ex:
+ *                       "https://www.fatoriabr.com.br,https://fatoriabr.com.br"
  *   DB               -> binding D1 (o mesmo "fator-ia-diagnosticos"): limita
  *                       3 relatórios por IP por dia e guarda cada lead.
  */
@@ -73,9 +74,15 @@ function systemPrompt() {
   ].join("\n");
 }
 
+/** ALLOWED_ORIGIN aceita uma lista separada por vírgula; devolve a origem do visitante se ela estiver na lista. */
 function cors(origin, allowed) {
+  let permitido = origin || "*";
+  if (allowed) {
+    const lista = allowed.split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
+    permitido = lista.includes(origin) ? origin : lista[0];
+  }
   return {
-    "Access-Control-Allow-Origin": allowed || origin || "*",
+    "Access-Control-Allow-Origin": permitido,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Vary": "Origin",
