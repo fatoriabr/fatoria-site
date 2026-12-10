@@ -154,7 +154,7 @@
       "name": "O que acontece depois do diagnóstico?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "O diagnóstico é gratuito e sem compromisso. Em até 5 dias úteis, você recebe um relatório com os problemas identificados e um plano de ação priorizado. Se fizer sentido avançar, apresentamos uma proposta com escopo, prazo e investimento definidos."
+        "text": "O diagnóstico é gratuito e sem compromisso. Você responde 4 perguntas rápidas, deixa seu nome e WhatsApp e recebe o resultado na hora, na tela, com os problemas identificados e um plano de ação priorizado, que pode salvar em PDF. Depois, nossa equipe continua a conversa com você pelo WhatsApp. Se fizer sentido avançar, apresentamos uma proposta com escopo, prazo e investimento definidos."
       }
     },
     {
@@ -718,7 +718,7 @@ footer{
   border-bottom:1px solid rgba(255,255,255,.05);margin-bottom:36px;
 }
 .f-logo-wrap{margin-bottom:16px}
-.f-logo-wrap img{height:110px;width:auto;object-fit:contain;max-width:280px}
+.f-logo-wrap img{height:64px;width:auto;object-fit:contain;max-width:280px}
 .f-tag{font-size:.78rem;color:rgba(255,255,255,.3);line-height:1.6;max-width:250px;margin-bottom:26px}
 .f-col-t{font-family:'Sora',sans-serif;font-size:.67rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:18px;padding-top:4px}
 .f-links{list-style:none;display:flex;flex-direction:column;gap:11px}
@@ -1836,6 +1836,28 @@ hr.div {
   gtag('config', 'G-2Y3E2JMDB7');
 </script>
 
+<style id="ouro-metalico">
+/* Dourado com brilho discreto — mesma família de cor do logo, sem exagero */
+:root{--ouro-metal:linear-gradient(180deg,#EBCB57 0%,#DDB93F 52%,#C9A232 100%);--ouro-metal-h:linear-gradient(180deg,#F3D96E 0%,#E5C246 52%,#D0A935 100%)}
+.hero h1 em,.stat-n,.s-h .g,.q-text .g,.cta-h .g,.fm .hero h1 em,
+.cm-title em,.cm-stat-num,.cm-card-stat-num,.cm-detail-stat-num,
+.fc-val[style*="color:var(--g)"],
+div[style*="font-size:2.2rem"][style*="#D4AF37"]{
+  background:var(--ouro-metal)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+.btn-gold,.btn-primary,.mob-menu-cta,
+button[style*="background:var(--g)"],a[style*="background:var(--g)"]{
+  background:var(--ouro-metal)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
+}
+.btn-gold:hover,.btn-primary:hover,.mob-menu-cta:hover{
+  background:var(--ouro-metal-h)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 28px rgba(212,175,55,.28)!important;
+}
+</style>
 </head>
 <body>
 
@@ -1853,7 +1875,7 @@ hr.div {
 
 <nav id="nav">
   <a class="n-logo" href="#">
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" loading="lazy" src="/logo-fator-ia.png" data-src="IMG_0" alt="Fator IA">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" loading="lazy" src="/logo-fator-ia-v2.png" data-src="IMG_0" alt="Fator IA">
   </a>
   <ul class="n-links">
     <li><a href="#como-funciona">Como funciona</a></li>
@@ -1892,16 +1914,16 @@ hr.div {
       </div>
       <div class="hero-stats">
         <div class="stat-item">
-          <div class="stat-n">5×</div>
-          <div class="stat-l">Mais eficiência<br>operacional</div>
+          <div class="stat-n">90 dias</div>
+          <div class="stat-l">Ciclo fechado do<br>diagnóstico à entrega</div>
         </div>
         <div class="stat-item">
-          <div class="stat-n" style="color:#7BE87B">-70%</div>
-          <div class="stat-l">Tarefas manuais<br>repetitivas</div>
+          <div class="stat-n">5 etapas</div>
+          <div class="stat-l">Do diagnóstico<br>à autonomia</div>
         </div>
         <div class="stat-item">
           <div class="stat-n">100%</div>
-          <div class="stat-l">Agentes sob<br>medida</div>
+          <div class="stat-l">Agentes de IA<br>sob medida</div>
         </div>
       </div>
     </div>
@@ -1915,9 +1937,9 @@ hr.div {
 
         <!-- Floating cards -->
         <div class="f-card fc-1">
-          <div class="fc-lbl">Eficiência</div>
-          <div class="fc-val" style="color:var(--g)">+340%</div>
-          <div class="fc-sub">processos automatizados</div>
+          <div class="fc-lbl">Processos</div>
+          <div class="fc-val" style="color:var(--g)">Ativos</div>
+          <div class="fc-sub">automatizados</div>
         </div>
         <div class="f-card fc-2">
           <div class="fc-row">
@@ -1929,9 +1951,9 @@ hr.div {
           </div>
         </div>
         <div class="f-card fc-3">
-          <div class="fc-lbl">Retrabalho</div>
-          <div class="fc-val" style="color:#7BE87B">-72%</div>
-          <div class="fc-sub">último ciclo</div>
+          <div class="fc-lbl">Entrega</div>
+          <div class="fc-val" style="color:#7BE87B">90d</div>
+          <div class="fc-sub">ciclo fechado</div>
         </div>
       </div>
     </div>
@@ -2020,63 +2042,18 @@ Com método, inteligência artificial e automação, estruturamos e potencializa
 
 <!-- SOLUTION -->
 
-<!-- COMO FUNCIONA: 3 ETAPAS -->
+<!-- COMO FUNCIONA: CICLO FATOR IA (5 ETAPAS) -->
 <section id="como-funciona" style="background:var(--bk2);padding:100px 64px">
   <div class="s-wrap">
     <div style="text-align:center;max-width:640px;margin:0 auto 64px" class="rv">
       <div class="s-tag">Como funciona</div>
-      <h2 class="s-h">Três etapas.<br><span class="g">Do diagnóstico à entrega.</span></h2>
+      <h2 class="s-h">O Ciclo Fator IA.<br><span class="g">Do diagnóstico à entrega.</span></h2>
       <p class="s-p" style="margin-top:14px">Em até 90 dias, sua operação tem a solução certa funcionando — organizada, automatizada e adaptada à sua realidade.</p>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative" class="etapas-grid">
-
-      <!-- Conector entre etapas -->
-      <div style="position:absolute;top:52px;left:calc(33.33% - 12px);width:calc(33.33% + 24px);height:2px;background:linear-gradient(90deg,rgba(212,175,55,.4),rgba(212,175,55,.15));pointer-events:none;display:none" class="etapa-line-1"></div>
-      <div style="position:absolute;top:52px;left:calc(66.66% - 12px);width:calc(33.33% + 12px);height:2px;background:linear-gradient(90deg,rgba(212,175,55,.4),rgba(212,175,55,.15));pointer-events:none;display:none" class="etapa-line-2"></div>
-
-      <!-- Etapa 1 -->
-      <div class="rv rv-d1" style="background:rgba(106,63,217,.08);border:1px solid rgba(106,63,217,.25);border-radius:16px;padding:40px 32px;position:relative">
-        <div style="width:52px;height:52px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:900;color:var(--bk);margin-bottom:24px">1</div>
-        <div style="width:40px;height:40px;border-radius:10px;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);display:flex;align-items:center;justify-content:center;margin-bottom:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-        <h3 style="font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:12px;color:#fff">Diagnóstico</h3>
-        <p style="font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:20px">Entendemos como seu negócio funciona hoje — atendimento, operação e financeiro. Identificamos gargalos e oportunidades reais.</p>
-        <div style="display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;color:rgba(212,175,55,.7);letter-spacing:.06em;text-transform:uppercase">
-          <span style="width:5px;height:5px;border-radius:50%;background:var(--g)"></span>
-          Gratuito · Formulário + Agente com IA
-        </div>
-      </div>
-
-      <!-- Etapa 2 -->
-      <div class="rv rv-d2" style="background:rgba(106,63,217,.08);border:1px solid rgba(106,63,217,.25);border-radius:16px;padding:40px 32px;position:relative">
-        <div style="width:52px;height:52px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:900;color:var(--bk);margin-bottom:24px">2</div>
-        <div style="width:40px;height:40px;border-radius:10px;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);display:flex;align-items:center;justify-content:center;margin-bottom:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
-        <h3 style="font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:12px;color:#fff">Estruturação</h3>
-        <p style="font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:20px">Antes da tecnologia, organizamos o negócio. Mapeamos gargalos, refinamos o posicionamento e estruturamos processos e o modelo de operação. Assim, a automação e a inteligência artificial entram para potencializar resultados — não para amplificar a desorganização.</p>
-        <div style="display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;color:rgba(212,175,55,.7);letter-spacing:.06em;text-transform:uppercase">
-          <span style="width:5px;height:5px;border-radius:50%;background:var(--g)"></span>
-          Base para tudo que vem depois
-        </div>
-      </div>
-
-      <!-- Etapa 3 -->
-      <div class="rv rv-d3" style="background:rgba(106,63,217,.08);border:1px solid rgba(106,63,217,.25);border-radius:16px;padding:40px 32px;position:relative">
-        <div style="width:52px;height:52px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:900;color:var(--bk);margin-bottom:24px">3</div>
-        <div style="width:40px;height:40px;border-radius:10px;background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);display:flex;align-items:center;justify-content:center;margin-bottom:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-        <h3 style="font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:12px;color:#fff">Implementação</h3>
-        <p style="font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:20px">Criamos e implantamos agentes de IA, automações e sistemas personalizados. Sempre adaptados à realidade do seu negócio — nada genérico.</p>
-        <div style="display:flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;color:rgba(212,175,55,.7);letter-spacing:.06em;text-transform:uppercase">
-          <span style="width:5px;height:5px;border-radius:50%;background:var(--g)"></span>
-          Em até 90 dias
-        </div>
-      </div>
-
-    </div>
-
     <!-- DIAGRAMA ESTRELA 5 PONTAS -->
-    <div class="ciclo-wrap rv" style="margin-top:80px">
-      <div class="s-tag" style="text-align:center;margin:0 auto 32px">O Ciclo Fator IA</div>
-
+    <div class="ciclo-wrap rv" style="margin-top:0">
+      
       <div style="display:grid;grid-template-columns:58% 1fr;gap:32px;align-items:center;max-width:1200px;margin:0 auto" class="ciclo-split">
         <div class="ciclo-diagram" style="max-width:100%">
           <svg class="ciclo-svg" viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg">
@@ -2177,7 +2154,7 @@ Com método, inteligência artificial e automação, estruturamos e potencializa
       <button onclick="openModal()" ontouchend="event.preventDefault();openModal()" style="background:var(--g);color:var(--bk);border:none;padding:16px 36px;border-radius:8px;font-family:'Sora',sans-serif;font-size:.95rem;font-weight:800;cursor:pointer;transition:all .3s;letter-spacing:.01em" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 32px rgba(212,175,55,.3)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
         Quero começar com um diagnóstico gratuito →
       </button>
-      <p style="margin-top:12px;font-size:.75rem;color:rgba(255,255,255,.28);letter-spacing:.04em">Gratuito · Sem compromisso · Resposta em até 24h</p>
+      <p style="margin-top:12px;font-size:.75rem;color:rgba(255,255,255,.28);letter-spacing:.04em">Gratuito · Sem compromisso · Resultado na hora</p>
     </div>
 
   </div>
@@ -2412,13 +2389,13 @@ Com método, inteligência artificial e automação, estruturamos e potencializa
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:800px;margin:0 auto" class="resultados-grid rv rv-d2">
 
       <div style="text-align:center;padding:28px 20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px">
-        <div style="font-family:'Sora',sans-serif;font-size:2.2rem;font-weight:900;color:#D4AF37;line-height:1">5×</div>
-        <div style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:8px;letter-spacing:.04em;text-transform:uppercase">mais eficiência operacional</div>
+        <div style="font-family:'Sora',sans-serif;font-size:2.2rem;font-weight:900;color:#D4AF37;line-height:1">90 dias</div>
+        <div style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:8px;letter-spacing:.04em;text-transform:uppercase">ciclo fechado até a entrega</div>
       </div>
 
       <div style="text-align:center;padding:28px 20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px">
-        <div style="font-family:'Sora',sans-serif;font-size:2.2rem;font-weight:900;color:#D4AF37;line-height:1">-70%</div>
-        <div style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:8px;letter-spacing:.04em;text-transform:uppercase">tarefas manuais repetitivas</div>
+        <div style="font-family:'Sora',sans-serif;font-size:2.2rem;font-weight:900;color:#D4AF37;line-height:1">5 etapas</div>
+        <div style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:8px;letter-spacing:.04em;text-transform:uppercase">do diagnóstico à autonomia</div>
       </div>
 
       <div style="text-align:center;padding:28px 20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px">
@@ -3015,7 +2992,7 @@ Com método, inteligência artificial e automação, estruturamos e potencializa
           <span class="faq-icon" style="font-size:1.2rem;color:rgba(212,175,55,.8);flex-shrink:0;transition:transform .3s">＋</span>
         </div>
         <div class="faq-resp" style="display:none;margin-top:20px;padding-top:20px;border-top:1px solid rgba(106,63,217,.15)">
-          <p style="font-size:.9rem;color:rgba(200,200,208,.75);line-height:1.75">O diagnóstico é gratuito e sem compromisso. A partir dele, mapeamos os principais gargalos da sua operação e identificamos onde a estruturação e os agentes de IA podem gerar mais impacto. Em até 5 dias úteis, você recebe um relatório com os problemas identificados e um plano de ação priorizado. Se fizer sentido avançar, apresentamos uma proposta com escopo, prazo e investimento. A decisão é sempre sua.</p>
+          <p style="font-size:.9rem;color:rgba(200,200,208,.75);line-height:1.75">O diagnóstico é gratuito e sem compromisso. A partir dele, mapeamos os principais gargalos da sua operação e identificamos onde a estruturação e os agentes de IA podem gerar mais impacto. Você responde 4 perguntas rápidas, deixa seu nome e WhatsApp e recebe o resultado na hora, na tela, com os problemas identificados e um plano de ação priorizado, que pode salvar em PDF. Depois, nossa equipe continua a conversa com você pelo WhatsApp. Se fizer sentido avançar, apresentamos uma proposta com escopo, prazo e investimento. A decisão é sempre sua.</p>
         </div>
       </div>
 
@@ -3717,7 +3694,7 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.2)}
   <!-- Nav do modal -->
   <div class="fm-modal-nav">
     <div class="fm-modal-nav-logo">
-      <img src="/logo-fator-ia.png" alt="Fator IA" style="height:40px;width:auto;object-fit:contain">
+      <img src="/logo-fator-ia-v2.png" alt="Fator IA" style="height:40px;width:auto;object-fit:contain">
     </div>
     <button class="fm-modal-close" onclick="closeModal()">✕</button>
   </div>
@@ -3733,7 +3710,7 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.2)}
       Diagnóstico gratuito
     </div>
     <h2 style="font-family:'Sora',sans-serif;font-size:1.4rem;font-weight:800;color:#fff;margin:0 0 6px;line-height:1.2">Vamos entender seu <em style="color:#D4AF37;font-style:normal">negócio.</em></h2>
-    <p style="font-size:.8rem;color:rgba(255,255,255,.4);margin:0;line-height:1.5">7 perguntas rápidas · Resposta em até 24h · 100% gratuito</p>
+    <p style="font-size:.8rem;color:rgba(255,255,255,.4);margin:0;line-height:1.5">4 perguntas rápidas · Resultado na hora · 100% gratuito</p>
   </div>
 
   <div class="progress-bar">
@@ -3883,11 +3860,11 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.2)}
   <div class="success" id="success">
     <div class="success-icon">✓</div>
     <h2>Diagnóstico recebido!</h2>
-    <p>A equipe da Fator IA vai analisar suas respostas e entrar em contato em até 24 horas com um plano de ação personalizado para o seu negócio.</p>
+    <p>Seu diagnóstico aparece na tela, e você pode salvar em PDF. A equipe da Fator IA continua a conversa com você pelo WhatsApp.</p>
     <div class="success-chips">
       <div class="success-chip">✓ Gratuito</div>
       <div class="success-chip">✓ Sem compromisso</div>
-      <div class="success-chip">✓ Resposta em 24h</div>
+      <div class="success-chip">✓ Resultado na hora</div>
     </div>
   </div>
 
@@ -4106,9 +4083,9 @@ fmUpdateProgress();
 <script>
 (function(){
   var imgs = {
-  "IMG_0": "/logo-fator-ia.png",
+  "IMG_0": "/logo-fator-ia-v2.png",
   "IMG_1": "/img-1.webp",
-  "IMG_2": "/img-2.webp"
+  "IMG_2": "/logo-fator-ia-v2.png"
 };
   var els = document.querySelectorAll('[data-src]');
   for(var i=0; i<els.length; i++){
@@ -4311,7 +4288,7 @@ fmUpdateProgress();
   <!-- Nav -->
   <div class="cm-nav">
     <div class="cm-brand">
-      <img src="/logo-fator-ia.png" alt="Fator IA" style="height:44px;width:auto;object-fit:contain">
+      <img src="/logo-fator-ia-v2.png" alt="Fator IA" style="height:44px;width:auto;object-fit:contain">
     </div>
     <button class="cm-close" onclick="closeCasesModal()" aria-label="Fechar">✕</button>
   </div>
@@ -5203,7 +5180,7 @@ document.addEventListener('keydown', function(e){
 
     var capa = el('section', 'fdr-capa');
     var topo = el('div', 'fdr-topo');
-    var logo = el('img'); logo.src = '/logo-fator-ia.png'; logo.alt = 'Fator IA';
+    var logo = el('img'); logo.src = '/logo-fator-ia-v2.png'; logo.alt = 'Fator IA';
     topo.appendChild(logo);
     topo.appendChild(el('p', 'fdr-kicker', 'Diagnóstico Fator · ' + (r.data || '')));
     capa.appendChild(topo);
